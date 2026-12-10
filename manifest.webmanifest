@@ -1,0 +1,18 @@
+{
+  "name": "G検定 2027#1 短期集中ドリル",
+  "short_name": "G検定600",
+  "description": "JDLA G検定 短期集中モバイル学習アプリ（600問＋用語ポスター＋本番検索カンペ）",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0E1A22",
+  "theme_color": "#0E1A22",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

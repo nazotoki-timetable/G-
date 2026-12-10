@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0E1A22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>G検定 2027#1 — TYPOGRAPHIC DRILL</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- パスコードロック画面 -->
+  <div id="lock-screen" class="lock-screen" aria-hidden="false">
+    <div class="lock-sil-circle" aria-hidden="true"></div>
+    <div class="lock-sil-slab" aria-hidden="true"></div>
+    <div class="lock-inner">
+      <div class="lock-kicker">PRIVATE STUDY ARCHIVE</div>
+      <div class="lock-title-flow">
+        <span class="lock-typo-a">G</span><span class="lock-typo-b">27</span>
+      </div>
+      <div class="lock-sub">PASSCODE REQUIRED</div>
+
+      <div id="lock-dots" class="lock-dots" aria-label="入力桁数">
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+        <span class="lock-dot"></span>
+      </div>
+      <div id="lock-status" class="lock-status" role="status" aria-live="polite"></div>
+
+      <div class="lock-pad" role="group" aria-label="パスコード入力">
+        <button type="button" class="pad-key" data-digit="1">1</button>
+        <button type="button" class="pad-key" data-digit="2">2</button>
+        <button type="button" class="pad-key" data-digit="3">3</button>
+        <button type="button" class="pad-key" data-digit="4">4</button>
+        <button type="button" class="pad-key" data-digit="5">5</button>
+        <button type="button" class="pad-key" data-digit="6">6</button>
+        <button type="button" class="pad-key" data-digit="7">7</button>
+        <button type="button" class="pad-key" data-digit="8">8</button>
+        <button type="button" class="pad-key" data-digit="9">9</button>
+        <button type="button" class="pad-key pad-fn" data-action="clear">CLR</button>
+        <button type="button" class="pad-key" data-digit="0">0</button>
+        <button type="button" class="pad-key pad-fn" data-action="back">DEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- アプリ本体 -->
+  <div id="app-shell" class="app-shell is-hidden" data-combo-tier="0">
+    <!-- 背景：多層シルクスクリーンシルエット（コンボ連動で外へ開く） -->
+    <div class="bg-layers" aria-hidden="true">
+      <div class="bg-layer bg-circle-pale"></div>
+      <div class="bg-layer bg-diag-deep"></div>
+      <div class="bg-layer bg-slab-pine"></div>
+      <div class="bg-layer bg-edge-ink"></div>
+    </div>
+
+    <!-- 桜井流：朱の閃光 & 斬撃ヒットマークオーバーレイ -->
+    <div id="fx-flash" class="fx-flash" aria-hidden="true"></div>
+    <div id="fx-slash" class="fx-slash" aria-hidden="true">
+      <svg viewBox="0 0 360 140" class="fx-slash-svg">
+        <polygon points="10,120 350,14 334,42 28,128" fill="#D93829"/>
+        <polygon points="36,134 328,28 316,38 42,136" fill="#0E1A22"/>
+      </svg>
+      <div id="fx-slash-label" class="fx-slash-label">HIT!</div>
+    </div>
+
+    <!-- 上部メタ帯 -->
+    <header class="top-strip">
+      <div class="strip-left">2027#1 / G-TEST</div>
+      <div class="strip-right">
+        <span id="combo-badge" class="combo-badge is-hidden">0 COMBO</span>
+        <button type="button" id="sound-toggle" class="sound-btn" aria-label="効果音切り替え">SFX ON</button>
+        <span class="strip-date">01.16 SAT</span>
+      </div>
+    </header>
+
+    <!-- メイン表示領域 -->
+    <main id="stage" class="stage">
+      <!-- 1. ホーム画面 -->
+      <section id="view-home" class="view is-active" data-view="home">
+        <div class="hero-poster">
+          <div class="hero-pine-slab" aria-hidden="true"></div>
+          <div class="hero-left">
+            <div id="home-days-num" class="hero-days-num">--</div>
+            <div class="hero-days-jp" id="home-days-caption">本番まであと -- 日</div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-en-a">DAYS</div>
+            <div class="hero-en-b">LEFT</div>
+            <div class="hero-deadline-tag">申込締切 01.08</div>
+          </div>
+        </div>
+
+        <div class="daily-gauge-wrap">
+          <div class="daily-gauge-head">
+            <span>TODAY'S SLASH</span>
+            <span id="home-today-count" class="tabular">0 / 60 問</span>
+          </div>
+          <div class="gauge-track">
+            <div id="home-today-bar" class="gauge-fill" style="width:0%"></div>
+          </div>
+          <div class="home-stats-strip">
+            <span>総回答 <strong id="stat-total-ans" class="tabular">0</strong></span>
+            <span>正答率 <strong id="stat-acc" class="tabular">0%</strong></span>
+            <span>用語 <strong id="stat-terms" class="tabular">0/250</strong></span>
+            <span>最大連撃 <strong id="stat-max-combo" class="tabular">0</strong></span>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button type="button" id="btn-start-blitz" class="band-btn band-primary">
+            <span class="band-accent"></span>
+            <span class="band-body">
+              <span class="band-kicker">START DRILL — RANDOM / UNSEEN</span>
+              <span class="band-title">ガツガツ四択を斬る</span>
+            </span>
+            <span id="btn-blitz-sub" class="band-meta">600問から出題</span>
+          </button>
+
+          <div class="home-sub-actions">
+            <button type="button" id="btn-start-weak" class="band-btn band-verm">
+              <span class="band-body">
+                <span class="band-kicker" id="weak-kicker">WEAKNESS ×0</span>
+                <span class="band-title-sm">苦手だけ集中復習 →</span>
+              </span>
+            </button>
+            <button type="button" id="btn-start-exam" class="band-btn band-pine">
+              <span class="band-body">
+                <span class="band-kicker">40s / QUESTION</span>
+                <span class="band-title-sm">本番ペース模試10問 →</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-label">SYLLABUS 10 DOMAINS — タップで分野別開始</div>
+        <div id="domain-list" class="domain-list"></div>
+      </section>
+
+      <!-- 2. 四択ドリル画面 -->
+      <section id="view-drill" class="view" data-view="drill">
+        <div class="drill-head">
+          <div class="drill-meta-left">
+            <span id="drill-domain-tag" class="tag-pine">分野01</span>
+            <span id="drill-mode-tag" class="tag-ink">BLITZ</span>
+          </div>
+          <div class="drill-meta-right">
+            <span id="drill-timer" class="drill-timer is-hidden">0:40</span>
+            <span id="drill-progress" class="drill-progress tabular">Q.01 / 10</span>
+          </div>
+        </div>
+
+        <div class="drill-stage" id="drill-stage">
+          <div class="drill-q-backdrop">
+            <div id="drill-q-watermark" class="drill-q-watermark" aria-hidden="true">Q.01</div>
+            <div id="drill-topic-label" class="drill-topic-label">TOPIC</div>
+            <h2 id="drill-question-text" class="drill-question-text"></h2>
+          </div>
+
+          <div id="drill-choices" class="drill-choices"></div>
+
+          <div id="drill-explain" class="drill-explain is-hidden">
+            <div class="explain-top-bar"></div>
+            <div class="explain-head">
+              <span id="explain-verdict" class="explain-verdict">HIT!</span>
+              <button type="button" id="explain-term-jump" class="explain-term-btn">用語ポスターを見る →</button>
+            </div>
+            <div id="explain-keyterm" class="explain-keyterm"></div>
+            <p id="explain-body" class="explain-body"></p>
+          </div>
+
+          <div class="drill-footer-actions">
+            <button type="button" id="btn-drill-next" class="next-band is-hidden">NEXT QUESTION →</button>
+            <button type="button" id="btn-drill-quit" class="quit-link">演習を切り上げてホームへ</button>
+          </div>
+        </div>
+
+        <!-- セッション完了リザルト -->
+        <div id="drill-result" class="drill-result is-hidden">
+          <div class="result-kicker">SESSION CLEAR</div>
+          <div class="result-score-flow">
+            <span id="res-correct" class="res-big-pine">0</span>
+            <span class="res-slash">/</span>
+            <span id="res-total" class="res-big-verm">10</span>
+          </div>
+          <div id="res-rank" class="res-rank">RANK S</div>
+          <p id="res-comment" class="res-comment"></p>
+          <div id="res-wrong-list" class="res-wrong-list"></div>
+          <div class="result-actions">
+            <button type="button" id="res-retry-weak" class="band-btn band-verm is-hidden">
+              <span class="band-body">
+                <span class="band-kicker">INSTANT RETRY</span>
+                <span class="band-title-sm">今間違えた問題だけ即斬り直す →</span>
+              </span>
+            </button>
+            <button type="button" id="res-next-set" class="next-band">次の10問へ進む →</button>
+            <button type="button" id="res-go-home" class="quit-link">ホームに戻る</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 用語ポスター画面 -->
+      <section id="view-terms" class="view" data-view="terms">
+        <div class="terms-controls">
+          <select id="terms-domain-select" class="domain-select" aria-label="分野で絞り込み">
+            <option value="all">全10分野（250語）</option>
+          </select>
+          <button type="button" id="terms-weak-filter" class="filter-toggle" aria-pressed="false">あやしいのみ</button>
+        </div>
+
+        <div class="term-counter-row">
+          <span id="term-domain-badge" class="tag-pine">分野01</span>
+          <span id="term-counter" class="tabular">TERM 01 / 25</span>
+        </div>
+
+        <div id="term-poster-card" class="term-poster-stage">
+          <div class="term-typo-flow">
+            <div id="term-typo-a" class="term-typo-a">記号</div>
+            <div id="term-typo-b" class="term-typo-b">接地</div>
+          </div>
+          <div id="term-en" class="term-en">SYMBOL GROUNDING</div>
+          <h2 id="term-jp" class="term-jp">シンボルグラウンディング問題</h2>
+          <p id="term-oneline" class="term-oneline"></p>
+
+          <div class="term-vs-band">
+            <div class="term-vs-wm" aria-hidden="true">VS</div>
+            <div class="term-vs-kicker">混同注意：ここがひっかけ！</div>
+            <div id="term-vs-name" class="term-vs-name">フレーム問題</div>
+            <p id="term-vs-desc" class="term-vs-desc"></p>
+          </div>
+        </div>
+
+        <div class="term-actions">
+          <button type="button" id="term-btn-again" class="term-judge-btn judge-again">
+            <span class="judge-en">AGAIN</span>
+            <span class="judge-jp">あやしい</span>
+          </button>
+          <button type="button" id="term-btn-master" class="term-judge-btn judge-ok">
+            <span class="judge-en">LOCKED IN</span>
+            <span class="judge-jp">覚えた！</span>
+          </button>
+        </div>
+
+        <div class="term-nav-row">
+          <button type="button" id="term-prev" class="mini-nav-btn">← 前の用語</button>
+          <button type="button" id="term-next" class="mini-nav-btn">次の用語 →</button>
+        </div>
+      </section>
+
+      <!-- 4. 本番検索カンペ画面 -->
+      <section id="view-index" class="view" data-view="index">
+        <div class="index-slab">
+          <div class="index-slab-kicker">FAST INDEX — 250 TERMS &amp; ALIASES</div>
+          <div class="index-input-row">
+            <input
+              type="search"
+              id="index-search-input"
+              class="index-search-input"
+              placeholder="キーワード即引き（例：再現率、30条、EU AI法）"
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              enterkeyhint="search"
+            />
+            <button type="button" id="index-clear-btn" class="index-clear-btn is-hidden">✕</button>
+          </div>
+          <div class="index-meta-row">
+            <div id="index-domain-chips" class="index-chips"></div>
+            <span id="index-hit-count" class="index-hit-count tabular">250 HITS</span>
+          </div>
+        </div>
+
+        <div id="index-results" class="index-results"></div>
+      </section>
+    </main>
+
+    <!-- 最下端：展示ポスター風ソリッド帯ナビ -->
+    <nav class="bottom-band" aria-label="メインナビゲーション">
+      <button type="button" class="nav-tab is-active" data-nav="home">
+        <span class="nav-en">HOME</span>
+        <span class="nav-jp">ホーム</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="drill">
+        <span class="nav-en">DRILL</span>
+        <span class="nav-jp">演習</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="terms">
+        <span class="nav-en">TERMS</span>
+        <span class="nav-jp">用語</span>
+      </button>
+      <button type="button" class="nav-tab" data-nav="index">
+        <span class="nav-en">INDEX</span>
+        <span class="nav-jp">カンペ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- データ読み込み -->
+  <script src="./data/domains.js"></script>
+  <script src="./data/questions-d01.js"></script>
+  <script src="./data/questions-d02.js"></script>
+  <script src="./data/questions-d03.js"></script>
+  <script src="./data/questions-d04.js"></script>
+  <script src="./data/questions-d05.js"></script>
+  <script src="./data/questions-d06.js"></script>
+  <script src="./data/questions-d07.js"></script>
+  <script src="./data/questions-d08.js"></script>
+  <script src="./data/questions-d09.js"></script>
+  <script src="./data/questions-d10.js"></script>
+  <script src="./data/terms-d01.js"></script>
+  <script src="./data/terms-d02.js"></script>
+  <script src="./data/terms-d03.js"></script>
+  <script src="./data/terms-d04.js"></script>
+  <script src="./data/terms-d05.js"></script>
+  <script src="./data/terms-d06.js"></script>
+  <script src="./data/terms-d07.js"></script>
+  <script src="./data/terms-d08.js"></script>
+  <script src="./data/terms-d09.js"></script>
+  <script src="./data/terms-d10.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

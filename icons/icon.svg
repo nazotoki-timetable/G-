@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0E1A22"/>
+  <circle cx="380" cy="120" r="170" fill="#124E4A"/>
+  <polygon points="0,330 512,240 512,512 0,512" fill="#F6F2E9"/>
+  <rect x="0" y="340" width="24" height="172" fill="#D93829"/>
+  <text x="44" y="218" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="168" fill="#F6F2E9" letter-spacing="-8">G</text>
+  <text x="196" y="218" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="68" fill="#D93829" letter-spacing="4">27</text>
+  <text x="46" y="446" font-family="Noto Sans JP, sans-serif" font-weight="900" font-size="56" fill="#0E1A22">検定</text>
+</svg>
