@@ -77,7 +77,7 @@ window.WBS_DATA = {
         items: [
           { who: "ふたりで", text: "Figmaで「TYPOGRAPHIC FLOW × シルクスクリーン」UI確定（A1）", done: true },
           { who: "相棒（学習支援）", text: "公式シラバス全10分野600問＆250用語ポスター並列生成・検品（A2）", done: true },
-          { who: "ふたりで", text: "モバイルPWAアプリのローカル実装＆ブラウザ検証完了 → GitHub Pages公開待ち（A3）", done: false },
+          { who: "ふたりで", text: "モバイルPWAアプリの実装＆GitHub Pages公開完了（A3）", done: true },
           { who: "受験者", text: "オンライン受験チケット購入＆1/16回の予約を年内に済ませる（S2・最終締切 1/8）", done: false },
         ],
       },
@@ -163,12 +163,12 @@ window.WBS_DATA = {
       size: 2,
       redo: 1,
       owners: ["ふたりで"],
-      status: "確認待ち",
+      status: "完了",
       due: "12/20",
       waits: "A1・A2（済）",
-      pending: "GitHubリポジトリ作成・push後のGitHub Pages公開＆スマホ実機確認",
-      decide: "ローカル実装・PC/スマホブラウザ検証は完了。GitHubリポジトリURL受領しだい公開",
-      memo: "（12/11）初回ロック解除・再読込・4画面・検索・PC2カラムまで検証完了。",
+      pending: "完了済み（https://nazotoki-timetable.github.io/G-/ にて公開・200 OK確認）",
+      decide: "年明け1/02からの短期集中（または年末のスキマ学習）にいつでも使える状態で公開完了",
+      memo: "（12/11）GitHub Pages 公開ビルド成功・検索除け・パスコード0116・600問/250用語データ配信を確認済み。",
     },
 
     // ---- B段（年明け 1/02〜1/11：2週間短期集中インプット＆演習）----
