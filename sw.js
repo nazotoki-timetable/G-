@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gtest-poster-v1';
+const CACHE_NAME = 'gtest-poster-v2';
 const ASSETS = [
   './',
   './index.html',
