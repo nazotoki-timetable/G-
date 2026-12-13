@@ -11,7 +11,7 @@ window.G_QUESTIONS.push(...[
       "ResNet"
     ],
     answer: 0,
-    keyTerm: "ResNet",
+    keyTerm: "AlexNet",
     explain: "AlexNetは活性化関数にReLUを導入して勾配消失を和らげ、全結合層にDropoutを適用し、さらに2基のGPUにモデルを分割して並列学習させることで大規模データセットでの高精度化を実現しました。VGG-16は3×3畳み込みの統一的積層、GoogLeNetはInceptionモジュール、ResNetは残差接続を特徴とします。"
   },
   {

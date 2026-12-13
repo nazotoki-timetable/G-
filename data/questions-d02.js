@@ -191,7 +191,7 @@ window.G_QUESTIONS.push(...[
       "ResNet-50"
     ],
     answer: 0,
-    keyTerm: "第3次AIブーム",
+    keyTerm: "AlexNet",
     explain: "2012年のILSVRC（ImageNet大規模視覚認識チャレンジ）でジェフリー・ヒントンらのチームが発表したAlexNetは、ReLU活性化関数・Dropout・GPU並列計算を組み合わせ、2位以下に大差をつけて優勝しディープラーニングの時代を切り開きました。ResNetは2015年、Word2Vecは2013年、AlphaGoは2016年の成果です。"
   },
   {

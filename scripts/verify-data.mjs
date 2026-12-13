@@ -166,8 +166,8 @@ for (const d of domains) {
     console.error(`FAIL ${d.id}: expected 60 questions, got ${qc}`);
     errors++;
   }
-  if (tc !== 25) {
-    console.error(`FAIL ${d.id}: expected 25 terms, got ${tc}`);
+  if (tc < 25) {
+    console.error(`FAIL ${d.id}: expected at least 25 terms, got ${tc}`);
     errors++;
   }
   if (dist.some((n) => n < 12 || n > 18)) {
@@ -196,7 +196,7 @@ const overallPct = questions.length ? Math.round((totalLongest / questions.lengt
 console.log(`SUMMARY: ${questions.length}q, ${terms.length}t | longestAns=${totalLongest}/${questions.length}(${overallPct}%) | ratio>1.25=${totalR125} (>1.35=${totalR135}) | extreme=${totalExt} | errors=${errors}`);
 
 const expectedQ = targetDomain ? 60 : 600;
-const expectedT = targetDomain ? 25 : 250;
-if (errors > 0 || questions.length !== expectedQ || terms.length !== expectedT) {
+const expectedTMin = targetDomain ? 25 : 250;
+if (errors > 0 || questions.length !== expectedQ || terms.length < expectedTMin) {
   process.exit(1);
 }

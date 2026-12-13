@@ -298,5 +298,17 @@ window.G_TERMS.push(...[
     oneLine: "協力ゲーム理論のシャープレイ値に基づき、各特徴量が予測結果を基準値からどれだけ押し上げ下げしたかを公平かつ整合的に算出するXAI手法。",
     vsTerm: "LIME",
     vsDesc: "LIMEは入力周辺の摂動サンプルを単純な線形モデルで局所近似するため摂動の取り方で説明が揺らぎやすいが、SHAPは特徴量貢献の加法性と一貫性を数学的に満たす。"
+  },
+  {
+    id: "t06-26",
+    domain: "d06",
+    typoA: "Alex",
+    typoB: "Net",
+    en: "ALEXNET (ILSVRC 2012)",
+    jp: "AlexNet",
+    aliases: ["アレックスネット", "ILSVRC 2012", "ヒントン", "SuperVision"],
+    oneLine: "2012年の画像認識大会（ILSVRC）で2位以下に10%以上の大差をつけて優勝し、第3次AIブーム（ディープラーニング時代）の火付け役となったCNNモデル。ReLU・Dropout・GPU並列学習を採用。",
+    vsTerm: "LeNet",
+    vsDesc: "LeNet（1998年）は手書き文字認識向けの初期CNNでシグモイド系活性化関数を使っていたのに対し、AlexNet（2012年）はReLU・Dropout・GPU並列計算を組み合わせて大規模画像認識でブレイクスルーを起こしました。"
   }
 ]);
