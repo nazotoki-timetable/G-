@@ -526,12 +526,42 @@
     const matchedTermIdx = findMatchingTermIndex(q.keyTerm, q.domain);
     if (matchedTermIdx >= 0) {
       jumpBtn.classList.remove('is-hidden');
+      jumpBtn.textContent = `「${TERMS[matchedTermIdx].jp}」を見る →`;
       jumpBtn.onclick = () => {
         playSfx('tap');
         jumpToTermById(TERMS[matchedTermIdx].id);
       };
     } else {
       jumpBtn.classList.add('is-hidden');
+    }
+
+    // Extract other related terms mentioned in the question/choices/explanation
+    const relatedWrap = document.getElementById('explain-related-terms');
+    const fullText = `${q.q} ${q.choices.join(' ')} ${q.explain}`.toLowerCase();
+    const primaryId = matchedTermIdx >= 0 ? TERMS[matchedTermIdx].id : null;
+    const related = TERMS.filter((t) => {
+      if (t.id === primaryId) return false;
+      const name = t.jp.toLowerCase();
+      if (name.length >= 2 && fullText.includes(name)) return true;
+      return (t.aliases || []).some((a) => a.length >= 3 && fullText.includes(a.toLowerCase()));
+    }).slice(0, 4);
+
+    relatedWrap.innerHTML = '';
+    if (related.length > 0) {
+      relatedWrap.classList.remove('is-hidden');
+      for (const rt of related) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'related-term-chip';
+        chip.textContent = `用語：${rt.jp} →`;
+        chip.addEventListener('click', () => {
+          playSfx('tap');
+          jumpToTermById(rt.id);
+        });
+        relatedWrap.appendChild(chip);
+      }
+    } else {
+      relatedWrap.classList.add('is-hidden');
     }
 
     drillExplainEl.classList.remove('is-hidden');

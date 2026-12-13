@@ -1046,6 +1046,30 @@ button, [role="button"], .nav-tab, .pad-key, .choice-btn, .band-btn, .term-judge
   color: #E4EFEF;
 }
 
+.explain-related-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(246, 242, 233, 0.22);
+}
+
+.related-term-chip {
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 10px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.related-term-chip:active {
+  background: var(--verm);
+}
+
 .drill-footer-actions {
   padding: 0 18px;
   display: flex;
