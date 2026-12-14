@@ -310,5 +310,100 @@ window.G_TERMS.push(...[
     oneLine: "2012年の画像認識大会（ILSVRC）で2位以下に10%以上の大差をつけて優勝し、第3次AIブーム（ディープラーニング時代）の火付け役となったCNNモデル。ReLU・Dropout・GPU並列学習を採用。",
     vsTerm: "LeNet",
     vsDesc: "LeNet（1998年）は手書き文字認識向けの初期CNNでシグモイド系活性化関数を使っていたのに対し、AlexNet（2012年）はReLU・Dropout・GPU並列計算を組み合わせて大規模画像認識でブレイクスルーを起こしました。"
+  },
+  {
+    "id": "t06-27",
+    "domain": "d06",
+    "typoA": "GoogLe",
+    "typoB": "Net",
+    "en": "GOOGLENET (INCEPTION)",
+    "jp": "GoogLeNet",
+    "aliases": [
+      "Inception-v1",
+      "グーグルネット",
+      "ILSVRC 2014"
+    ],
+    "oneLine": "2014年のILSVRCで優勝したCNN。異なるフィルタサイズを並列処理するInceptionモジュールと1×1畳み込みによる計算削減、途中の補助識別器が特徴。",
+    "vsTerm": "VGG",
+    "vsDesc": "同年のVGGが3×3畳み込みをシンプルに縦へ深く積んだのに対し、GoogLeNetはInceptionモジュールで横に並列処理しつつ1×1畳み込みでパラメータを大幅削減しました。"
+  },
+  {
+    "id": "t06-28",
+    "domain": "d06",
+    "typoA": "物体",
+    "typoB": "検出",
+    "en": "OBJECT DETECTION",
+    "jp": "物体検出",
+    "aliases": [
+      "バウンディングボックス",
+      "2段階検出・1段階検出"
+    ],
+    "oneLine": "画像の中に「何が（クラス分類）」「どこにあるか（矩形枠＝バウンディングボックス）」を同時に特定する画像認識タスク。YOLO・SSD・Faster R-CNNが代表。",
+    "vsTerm": "セマンティックセグメンテーション",
+    "vsDesc": "物体検出が四角い枠（バウンディングボックス）で位置を囲むのに対し、セグメンテーションはピクセル単位で物体の輪郭を正確に塗り分けます。"
+  },
+  {
+    "id": "t06-29",
+    "domain": "d06",
+    "typoA": "IoU",
+    "typoB": "NMS",
+    "en": "IOU & NMS",
+    "jp": "IoUとNMS",
+    "aliases": [
+      "IoU",
+      "NMS",
+      "Non-Maximum Suppression",
+      "重なり率"
+    ],
+    "oneLine": "予測枠と正解枠の重なり度合い（積集合÷和集合）を測る指標が「IoU」、同じ物体に重なって出た余分な予測枠を信頼度順に間引く後処理が「NMS」。",
+    "vsTerm": "mAP",
+    "vsDesc": "IoUとNMSが個々の枠の評価・重複除去を担うのに対し、mAP（mean Average Precision）は物体検出モデル全体の精度を全クラス平均で評価する総合スコアです。"
+  },
+  {
+    "id": "t06-30",
+    "domain": "d06",
+    "typoA": "AutoML",
+    "typoB": "NAS",
+    "en": "AUTOML & NAS",
+    "jp": "AutoMLとNAS",
+    "aliases": [
+      "AutoML",
+      "NAS",
+      "ニューラルアーキテクチャ探索"
+    ],
+    "oneLine": "前処理・モデル選定・ハイパーパラメータ調整を自動化する「AutoML」と、強化学習や進化計算で最適なネットワーク構造自体を自動設計する「NAS」。",
+    "vsTerm": "ベイズ最適化",
+    "vsDesc": "ベイズ最適化が既存モデルのハイパーパラメータ（学習率等）を探索するのに対し、NASは層の組み合わせや接続構造そのものを自動探索します。"
+  },
+  {
+    "id": "t06-31",
+    "domain": "d06",
+    "typoA": "MA",
+    "typoB": "ML",
+    "en": "MAML (META-LEARNING)",
+    "jp": "MAML",
+    "aliases": [
+      "メタ学習",
+      "Model-Agnostic Meta-Learning",
+      "Few-shot学習"
+    ],
+    "oneLine": "「学び方を学ぶ（メタ学習）」の代表手法。様々なタスクを経験して、新しいタスクでも数ステップの勾配更新だけで素早く適応できる万能な初期重みを探す。",
+    "vsTerm": "転移学習",
+    "vsDesc": "通常の転移学習が1つの大規模タスクで学んだ特徴を流用するのに対し、MAMLは最初から「少量データで高速に微調整しやすい初期値」を直接最適化します。"
+  },
+  {
+    "id": "t06-32",
+    "domain": "d06",
+    "typoA": "Neural",
+    "typoB": "ODE",
+    "en": "NEURAL ODE",
+    "jp": "Neural ODE",
+    "aliases": [
+      "常微分方程式ネットワーク",
+      "連続深さモデル"
+    ],
+    "oneLine": "ResNetの離散的な残差ブロックの積み重ねを極限まで細かくし、ネットワークの深さ方向の変化を連続時間の常微分方程式（ODE）として表現するモデル。",
+    "vsTerm": "ResNet",
+    "vsDesc": "ResNetが固定数の離散的な層を順番に通すのに対し、Neural ODEは微分方程式ソルバで連続的に計算するためメモリ効率が高く、不規則な時系列データにも強い特徴があります。"
   }
 ]);

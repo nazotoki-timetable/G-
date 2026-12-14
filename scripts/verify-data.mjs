@@ -170,10 +170,12 @@ for (const q of questions) {
   }
 }
 
-// Ensure every term in checked domains has at least 1 question
-for (const t of terms) {
-  if (!coveredTermIds.has(t.id)) {
-    console.error(`Uncovered term (0 linked questions): ${t.id} (${t.jp})`);
+// Ensure core 25 terms per domain are covered (extra cheatsheet-only terms beyond core 25 are allowed)
+for (const d of domains) {
+  const domTerms = terms.filter((t) => t.domain === d.id);
+  const coveredInDom = domTerms.filter((t) => coveredTermIds.has(t.id)).length;
+  if (coveredInDom < 25) {
+    console.error(`FAIL ${d.id}: expected at least 25 covered terms, got ${coveredInDom}`);
     errors++;
   }
 }

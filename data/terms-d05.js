@@ -298,5 +298,67 @@ window.G_TERMS.push(...[
     oneLine: "反転・切り抜き・領域遮蔽・画像混合などの変換を訓練データに加えて見かけのデータ数を増やし、過学習を防いで汎化性能を高める手法。",
     vsTerm: "正則化（ドロップアウト等）",
     vsDesc: "ドロップアウトやL2正則化がネットワーク構造や損失関数への制約によって過学習を抑えるのに対し、データ拡張は入力データと教師ラベル側のバリエーションを増やして汎化性能を高める。"
+  },
+  {
+    "id": "t05-26",
+    "domain": "d05",
+    "typoA": "Cut",
+    "typoB": "out",
+    "en": "CUTOUT",
+    "jp": "Cutout",
+    "aliases": [
+      "カットアウト",
+      "Random Erasing"
+    ],
+    "oneLine": "学習画像の一部を正方形にランダムで黒塗り（マスク）することで、特定のパーツだけに頼らず画像全体から特徴を学ばせるデータ拡張手法。",
+    "vsTerm": "MixupとCutMix",
+    "vsDesc": "Cutoutが欠損部分を単色で塗りつぶすのに対し、CutMixは切り抜いた箇所に別の画像のパッチを貼り付け、ラベルも面積比で混ぜる点が異なります。"
+  },
+  {
+    "id": "t05-27",
+    "domain": "d05",
+    "typoA": "Mixup",
+    "typoB": "CutMix",
+    "en": "MIXUP & CUTMIX",
+    "jp": "MixupとCutMix",
+    "aliases": [
+      "Mixup",
+      "CutMix",
+      "画像混合拡張"
+    ],
+    "oneLine": "2枚の画像と正解ラベルを比率で半透明に重ね合わせる「Mixup」と、一部領域を切り貼りしてラベルを面積比で混ぜる「CutMix」という高度なデータ拡張。",
+    "vsTerm": "Cutout",
+    "vsDesc": "Cutoutはマスク領域の情報が失われてラベルも元のままですが、Mixup・CutMixは2枚の情報を混ぜてラベルもソフト化するため過学習と過信を強く抑えられます。"
+  },
+  {
+    "id": "t05-28",
+    "domain": "d05",
+    "typoA": "Group",
+    "typoB": "Norm",
+    "en": "GROUP NORMALIZATION",
+    "jp": "Group Normalization",
+    "aliases": [
+      "グループ正規化",
+      "GN",
+      "小バッチ正規化"
+    ],
+    "oneLine": "画像1枚のチャネルを複数のグループに分け、グループ単位で平均と分散を正規化する手法。バッチサイズに依存しないため、物体検出やセグメンテーションの小バッチ学習で安定する。",
+    "vsTerm": "Batch Normalization",
+    "vsDesc": "Batch Normalizationはミニバッチサイズが小さいと統計量が不安定になり精度が落ちますが、Group Normalizationはバッチサイズ1でも安定して学習できます。"
+  },
+  {
+    "id": "t05-29",
+    "domain": "d05",
+    "typoA": "Instance",
+    "typoB": "Norm",
+    "en": "INSTANCE NORMALIZATION",
+    "jp": "Instance Normalization",
+    "aliases": [
+      "インスタンス正規化",
+      "スタイル変換正規化"
+    ],
+    "oneLine": "画像1枚ごと・かつチャネル1本ごとの空間平均と分散で正規化する手法。画像ごとのコントラスト差を消せるため画風変換（スタイル変換）で特に有効。",
+    "vsTerm": "Batch Normalization",
+    "vsDesc": "Batch Normalizationがミニバッチ内の複数画像まとめて正規化するのに対し、Instance Normalizationは1枚の画像の各チャネル単位で独立に正規化します。"
   }
 ]);
