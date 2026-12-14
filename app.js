@@ -12,6 +12,7 @@
   const defaultState = () => ({
     unlocked: false,
     soundOn: true,
+    levelFilter: '1', // '1' = ★基礎, '2' = ★★本番, 'all' = すべて
     todayDate: todayKey(),
     todayCount: 0,
     totalAnswered: 0,
@@ -261,7 +262,30 @@
     return Object.keys(state.qStats).filter((id) => state.qStats[id]?.weak);
   }
 
+  function getLevelQuestions() {
+    if (state.levelFilter === '1') return QUESTIONS.filter((q) => q.level === 1);
+    if (state.levelFilter === '2') return QUESTIONS.filter((q) => q.level === 2);
+    return QUESTIONS;
+  }
+
+  function syncLevelButtons() {
+    document.querySelectorAll('.lvl-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.lvl === (state.levelFilter || '1'));
+    });
+  }
+
+  document.querySelectorAll('.lvl-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.levelFilter = btn.dataset.lvl;
+      saveState();
+      playSfx('tap');
+      renderHome();
+    });
+  });
+
   function renderHome() {
+    syncLevelButtons();
+    const levelQs = getLevelQuestions();
     const now = new Date();
     const exam = new Date(EXAM_DATE_ISO);
     const diffDays = Math.max(0, Math.ceil((exam.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
@@ -282,12 +306,13 @@
 
     const weakIds = getWeakQuestionIds();
     document.getElementById('weak-kicker').textContent = `WEAKNESS ×${weakIds.length}`;
-    document.getElementById('btn-blitz-sub').textContent = `${QUESTIONS.length}問から出題`;
+    const lvlName = state.levelFilter === '1' ? '★基礎' : state.levelFilter === '2' ? '★★本番' : '全レベル';
+    document.getElementById('btn-blitz-sub').textContent = `${lvlName} ${levelQs.length}問から出題`;
 
     const list = document.getElementById('domain-list');
     list.innerHTML = '';
     for (const d of DOMAINS) {
-      const qs = QUESTIONS.filter((q) => q.domain === d.id);
+      const qs = levelQs.filter((q) => q.domain === d.id);
       let att = 0;
       let cor = 0;
       for (const q of qs) {
@@ -369,10 +394,12 @@
     sessionCorrect = 0;
     sessionWrong = [];
 
-    let pool = QUESTIONS.slice();
+    let pool = (explicitIds && explicitIds.length) || mode === 'weak' ? QUESTIONS.slice() : getLevelQuestions().slice();
     if (explicitIds && explicitIds.length) {
       const idSet = new Set(explicitIds);
       pool = pool.filter((q) => idSet.has(q.id));
+      // Sort L1 first then L2 for term drill
+      pool.sort((a, b) => (a.level || 1) - (b.level || 1));
     } else if (mode === 'domain' && domainId) {
       pool = pool.filter((q) => q.domain === domainId);
       const unseen = shuffle(pool.filter((q) => !state.qStats[q.id]?.attempts));
@@ -438,7 +465,11 @@
     drillAnswered = false;
     const dom = DOMAINS.find((d) => d.id === q.domain);
     document.getElementById('drill-domain-tag').textContent = dom ? `分野${dom.no}：${dom.short}` : q.domain;
-    const modeLabel = drillMode === 'exam' ? '40s EXAM' : drillMode === 'weak' ? 'WEAKNESS' : drillMode === 'domain' ? 'DOMAIN' : 'BLITZ';
+    const lvlTag = document.getElementById('drill-level-tag');
+    const isL2 = q.level === 2;
+    lvlTag.textContent = isL2 ? '★★本番' : '★基礎';
+    lvlTag.className = isL2 ? 'tag-lvl-2' : 'tag-lvl-1';
+    const modeLabel = drillMode === 'exam' ? '40s EXAM' : drillMode === 'weak' ? 'WEAKNESS' : drillMode === 'term' ? 'TERM' : drillMode === 'domain' ? 'DOMAIN' : 'BLITZ';
     document.getElementById('drill-mode-tag').textContent = modeLabel;
     document.getElementById('drill-progress').textContent = `Q.${String(drillIdx + 1).padStart(2, '0')} / ${String(drillQueue.length).padStart(2, '0')}`;
     document.getElementById('drill-q-watermark').textContent = `Q.${String(drillIdx + 1).padStart(2, '0')}`;
@@ -523,7 +554,8 @@
     document.getElementById('explain-body').textContent = q.explain;
 
     const jumpBtn = document.getElementById('explain-term-jump');
-    const matchedTermIdx = findMatchingTermIndex(q.keyTerm, q.domain);
+    let matchedTermIdx = q.termId ? TERMS.findIndex((t) => t.id === q.termId) : -1;
+    if (matchedTermIdx < 0) matchedTermIdx = findMatchingTermIndex(q.keyTerm, q.domain);
     if (matchedTermIdx >= 0) {
       jumpBtn.classList.remove('is-hidden');
       jumpBtn.textContent = `「${TERMS[matchedTermIdx].jp}」を見る →`;
@@ -629,6 +661,17 @@
       wrongWrap.appendChild(div);
     }
 
+    const backTermBtn = document.getElementById('res-back-term');
+    if (drillMode === 'term') {
+      backTermBtn.classList.remove('is-hidden');
+      backTermBtn.onclick = () => {
+        playSfx('tap');
+        switchView('terms');
+      };
+    } else {
+      backTermBtn.classList.add('is-hidden');
+    }
+
     const retryBtn = document.getElementById('res-retry-weak');
     if (sessionWrong.length > 0) {
       retryBtn.classList.remove('is-hidden');
@@ -716,6 +759,21 @@
     document.getElementById('term-oneline').textContent = t.oneLine;
     document.getElementById('term-vs-name').textContent = t.vsTerm;
     document.getElementById('term-vs-desc').textContent = t.vsDesc;
+
+    const termQs = QUESTIONS.filter((q) => q.termId === t.id);
+    const drillBtn = document.getElementById('term-btn-drill');
+    const drillLabel = document.getElementById('term-drill-label');
+    if (termQs.length > 0) {
+      drillBtn.classList.remove('is-hidden');
+      drillLabel.textContent = `この用語の練習問題を斬る（${termQs.length}問） →`;
+      drillBtn.onclick = () => {
+        playSfx('tap');
+        startDrillSession('term', null, termQs.length, termQs.map((q) => q.id));
+        switchView('drill');
+      };
+    } else {
+      drillBtn.classList.add('is-hidden');
+    }
   }
 
   function findMatchingTermIndex(keyTerm, domainId) {

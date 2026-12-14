@@ -115,6 +115,12 @@
           </div>
         </div>
 
+        <div class="level-switcher" role="group" aria-label="難易度レベル選択">
+          <button type="button" class="lvl-btn is-active" data-lvl="1">★ 基礎（300問）</button>
+          <button type="button" class="lvl-btn" data-lvl="2">★★ 本番（300問）</button>
+          <button type="button" class="lvl-btn" data-lvl="all">すべて（600問）</button>
+        </div>
+
         <div class="home-actions">
           <button type="button" id="btn-start-blitz" class="band-btn band-primary">
             <span class="band-accent"></span>
@@ -150,6 +156,7 @@
         <div class="drill-head">
           <div class="drill-meta-left">
             <span id="drill-domain-tag" class="tag-pine">分野01</span>
+            <span id="drill-level-tag" class="tag-lvl-1">★基礎</span>
             <span id="drill-mode-tag" class="tag-ink">BLITZ</span>
           </div>
           <div class="drill-meta-right">
@@ -202,6 +209,12 @@
                 <span class="band-title-sm">今間違えた問題だけ即斬り直す →</span>
               </span>
             </button>
+            <button type="button" id="res-back-term" class="band-btn band-pine is-hidden">
+              <span class="band-body">
+                <span class="band-kicker">BACK TO POSTER</span>
+                <span class="band-title-sm">用語ポスターに戻って次へ →</span>
+              </span>
+            </button>
             <button type="button" id="res-next-set" class="next-band">次の10問へ進む →</button>
             <button type="button" id="res-go-home" class="quit-link">ホームに戻る</button>
           </div>
@@ -237,6 +250,13 @@
             <div id="term-vs-name" class="term-vs-name">フレーム問題</div>
             <p id="term-vs-desc" class="term-vs-desc"></p>
           </div>
+        </div>
+
+        <div class="term-drill-wrap">
+          <button type="button" id="term-btn-drill" class="term-drill-btn">
+            <span class="term-drill-kicker">INSTANT CHECK</span>
+            <span id="term-drill-label" class="term-drill-label">この用語の練習問題を斬る →</span>
+          </button>
         </div>
 
         <div class="term-actions">

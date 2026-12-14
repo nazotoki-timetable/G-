@@ -42,14 +42,48 @@ const questions = ctx.window.G_QUESTIONS || [];
 const terms = ctx.window.G_TERMS || [];
 
 let errors = 0;
+const tIds = new Set();
+const tNames = new Set();
+const termById = new Map();
+const perDomainT = {};
+
+for (const t of terms) {
+  perDomainT[t.domain] = (perDomainT[t.domain] || 0) + 1;
+  if (!t.id || tIds.has(t.id)) {
+    console.error(`Duplicate or missing term id: ${t.id}`);
+    errors++;
+  }
+  tIds.add(t.id);
+  termById.set(t.id, t);
+  const normJp = String(t.jp || '').trim();
+  if (!normJp || tNames.has(normJp)) {
+    console.error(`Duplicate or empty term jp in ${t.id}: ${normJp}`);
+    errors++;
+  }
+  tNames.add(normJp);
+  for (const field of ['typoA', 'typoB', 'en', 'jp', 'oneLine', 'vsTerm', 'vsDesc']) {
+    if (!String(t[field] || '').trim()) {
+      console.error(`Missing ${field} in term ${t.id}`);
+      errors++;
+    }
+  }
+  if (!Array.isArray(t.aliases)) {
+    console.error(`aliases must be array in term ${t.id}`);
+    errors++;
+  }
+}
+
 const qIds = new Set();
 const qTexts = new Set();
 const perDomainQ = {};
 const perDomainAns = {};
+const perDomainLvl = {};
 const perDomainLongest = {};
 const perDomainRatio125 = {};
 const perDomainRatio135 = {};
 const perDomainExtreme = {};
+const perDomainChoiceLen = {};
+const coveredTermIds = new Set();
 const extremeRe = /一切|絶対に|まったく|全く|壊れ|ランダムに削除|常に0|すべて0|物理的に|禁止され/;
 
 for (const q of questions) {
@@ -66,6 +100,29 @@ for (const q of questions) {
     errors++;
   }
   qTexts.add(normQ);
+
+  // Level check (1 = basic, 2 = exam)
+  if (q.level !== 1 && q.level !== 2) {
+    console.error(`Invalid or missing level (must be 1 or 2) in ${q.id}: ${q.level}`);
+    errors++;
+  } else {
+    perDomainLvl[dom] = perDomainLvl[dom] || { 1: 0, 2: 0 };
+    perDomainLvl[dom][q.level]++;
+  }
+
+  // Exact termId link check (self-contained inside app)
+  const linkedTerm = termById.get(q.termId);
+  if (!linkedTerm) {
+    console.error(`Invalid or missing termId in ${q.id}: ${q.termId}`);
+    errors++;
+  } else {
+    if (linkedTerm.domain !== dom) {
+      console.error(`Cross-domain termId in ${q.id}: ${q.termId} belongs to ${linkedTerm.domain}, not ${dom}`);
+      errors++;
+    }
+    coveredTermIds.add(q.termId);
+  }
+
   if (!Array.isArray(q.choices) || q.choices.length !== 4 || q.choices.some((c) => !String(c || '').trim())) {
     console.error(`Invalid choices in ${q.id}`);
     errors++;
@@ -89,6 +146,7 @@ for (const q of questions) {
   perDomainAns[dom][q.answer]++;
 
   const lens = q.choices.map((c) => c.trim().length);
+  perDomainChoiceLen[dom] = (perDomainChoiceLen[dom] || 0) + lens.reduce((a, b) => a + b, 0);
   const ansLen = lens[q.answer];
   const wrongLens = lens.filter((_, i) => i !== q.answer);
   const avgWrong = wrongLens.reduce((a, b) => a + b, 0) / 3;
@@ -112,31 +170,10 @@ for (const q of questions) {
   }
 }
 
-const tIds = new Set();
-const tNames = new Set();
-const perDomainT = {};
-
+// Ensure every term in checked domains has at least 1 question
 for (const t of terms) {
-  perDomainT[t.domain] = (perDomainT[t.domain] || 0) + 1;
-  if (!t.id || tIds.has(t.id)) {
-    console.error(`Duplicate or missing term id: ${t.id}`);
-    errors++;
-  }
-  tIds.add(t.id);
-  const normJp = String(t.jp || '').trim();
-  if (!normJp || tNames.has(normJp)) {
-    console.error(`Duplicate or empty term jp in ${t.id}: ${normJp}`);
-    errors++;
-  }
-  tNames.add(normJp);
-  for (const field of ['typoA', 'typoB', 'en', 'jp', 'oneLine', 'vsTerm', 'vsDesc']) {
-    if (!String(t[field] || '').trim()) {
-      console.error(`Missing ${field} in term ${t.id}`);
-      errors++;
-    }
-  }
-  if (!Array.isArray(t.aliases)) {
-    console.error(`aliases must be array in term ${t.id}`);
+  if (!coveredTermIds.has(t.id)) {
+    console.error(`Uncovered term (0 linked questions): ${t.id} (${t.jp})`);
     errors++;
   }
 }
@@ -145,6 +182,7 @@ let totalLongest = 0;
 let totalR125 = 0;
 let totalR135 = 0;
 let totalExt = 0;
+let totalChoiceChars = 0;
 
 for (const d of domains) {
   const qc = perDomainQ[d.id] || 0;
@@ -154,20 +192,32 @@ for (const d of domains) {
   const r135 = perDomainRatio135[d.id] || 0;
   const ext = perDomainExtreme[d.id] || 0;
   const dist = perDomainAns[d.id] || [0, 0, 0, 0];
+  const lv = perDomainLvl[d.id] || { 1: 0, 2: 0 };
+  const avgCh = qc ? Math.round((perDomainChoiceLen[d.id] / (qc * 4)) * 10) / 10 : 0;
+
   totalLongest += lng;
   totalR125 += r125;
   totalR135 += r135;
   totalExt += ext;
+  totalChoiceChars += perDomainChoiceLen[d.id] || 0;
 
   const lngPct = qc ? Math.round((lng / qc) * 100) : 0;
-  console.log(`${d.id} (${d.name}): ${qc}q ${tc}t | ans=${JSON.stringify(dist)} | longestAns=${lng}/${qc}(${lngPct}%) | ratio>1.25=${r125} (>1.35=${r135}) | extreme=${ext}`);
+  console.log(`${d.id} (${d.name}): ${qc}q(L1:${lv[1]}/L2:${lv[2]}) ${tc}t | avgChoice=${avgCh}ch | ans=${JSON.stringify(dist)} | longestAns=${lng}/${qc}(${lngPct}%) | r>1.25=${r125}(>1.35=${r135}) | ext=${ext}`);
 
   if (qc !== 60) {
     console.error(`FAIL ${d.id}: expected 60 questions, got ${qc}`);
     errors++;
   }
+  if (lv[1] !== 30 || lv[2] !== 30) {
+    console.error(`FAIL ${d.id}: expected level 1=30 and level 2=30, got L1=${lv[1]}, L2=${lv[2]}`);
+    errors++;
+  }
   if (tc < 25) {
     console.error(`FAIL ${d.id}: expected at least 25 terms, got ${tc}`);
+    errors++;
+  }
+  if (avgCh > 30) {
+    console.error(`FAIL ${d.id}: avgChoice=${avgCh}ch exceeds 30ch (keep choices concise like DPro/JDLA official)`);
     errors++;
   }
   if (dist.some((n) => n < 12 || n > 18)) {
@@ -193,7 +243,8 @@ for (const d of domains) {
 }
 
 const overallPct = questions.length ? Math.round((totalLongest / questions.length) * 100) : 0;
-console.log(`SUMMARY: ${questions.length}q, ${terms.length}t | longestAns=${totalLongest}/${questions.length}(${overallPct}%) | ratio>1.25=${totalR125} (>1.35=${totalR135}) | extreme=${totalExt} | errors=${errors}`);
+const overallAvgCh = questions.length ? Math.round((totalChoiceChars / (questions.length * 4)) * 10) / 10 : 0;
+console.log(`SUMMARY: ${questions.length}q, ${terms.length}t | avgChoice=${overallAvgCh}ch | longestAns=${totalLongest}/${questions.length}(${overallPct}%) | r>1.25=${totalR125}(>1.35=${totalR135}) | ext=${totalExt} | errors=${errors}`);
 
 const expectedQ = targetDomain ? 60 : 600;
 const expectedTMin = targetDomain ? 25 : 250;
