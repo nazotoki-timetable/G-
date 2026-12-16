@@ -1313,15 +1313,43 @@ button, [role="button"], .nav-tab, .pad-key, .choice-btn, .band-btn, .term-judge
   color: var(--ivory);
 }
 
-.term-counter-row {
-  display: flex;
-  justify-content: space-between;
+.term-nav-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  padding: 0 18px 8px;
+  gap: 8px;
+  padding: 0 18px 10px;
+}
+
+.term-nav-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
   font-family: 'Inter', sans-serif;
   font-size: 11px;
   font-weight: 900;
   color: var(--muted);
+}
+
+.mini-nav-btn {
+  height: 40px;
+  padding: 0 12px;
+  background: var(--ivory-deep);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 80ms ease-out, background-color 80ms ease-out;
+}
+
+.mini-nav-btn:active {
+  transform: scale(0.96);
+  background: var(--pine);
+  color: var(--ivory);
 }
 
 .term-poster-stage {
@@ -1329,12 +1357,12 @@ button, [role="button"], .nav-tab, .pad-key, .choice-btn, .band-btn, .term-judge
 }
 
 .term-typo-flow {
-  padding: 4px 18px 10px;
-  min-height: 160px;
+  padding: 2px 18px 8px;
+  min-height: 126px;
 }
 
 .term-typo-a {
-  font-size: 62px;
+  font-size: 56px;
   font-weight: 900;
   line-height: 0.96;
   color: var(--pine);
@@ -1344,38 +1372,108 @@ button, [role="button"], .nav-tab, .pad-key, .choice-btn, .band-btn, .term-judge
 }
 
 .term-typo-b {
-  font-size: 62px;
+  font-size: 56px;
   font-weight: 900;
   line-height: 0.96;
   color: var(--verm);
   text-align: right;
   letter-spacing: -0.02em;
-  margin-top: -6px;
+  margin-top: -4px;
   word-break: keep-all;
   animation: typo-land-r 280ms var(--ease-in) both;
 }
 
-.term-en {
+.term-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   padding: 0 18px;
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  color: var(--ink);
   margin-bottom: 4px;
+}
+
+.term-en {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.term-name-type {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: var(--pine);
+  color: var(--ivory);
+}
+
+.term-name-type[data-type="名前詐欺"] {
+  background: var(--verm);
+  color: var(--ivory);
+}
+
+.term-name-type[data-type="人名"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.term-name-type[data-type="合体略語"] {
+  background: var(--pine);
+  color: var(--ivory);
+}
+
+.term-name-type[data-type="英語そのまま"],
+.term-name-type[data-type="たとえ表現"] {
+  background: var(--pine-mid);
+  color: var(--ivory);
+}
+
+.term-name-type[data-type="日本語そのまま"] {
+  background: var(--ivory-deep);
+  color: var(--ink);
 }
 
 .term-jp {
   padding: 0 18px;
-  margin: 0 0 8px;
-  font-size: 17px;
+  margin: 0 0 10px;
+  font-size: 19px;
   font-weight: 900;
+  color: var(--ink);
+}
+
+.term-hook-band {
+  margin: 0 18px 12px;
+  padding: 11px 14px;
+  background: var(--pine-pale);
+  border-left: 6px solid var(--pine);
+}
+
+.term-hook-kicker {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+  margin-bottom: 4px;
+}
+
+.term-hook-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.55;
   color: var(--ink);
 }
 
 .term-oneline {
   padding: 0 18px;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.6;
@@ -1483,20 +1581,6 @@ button, [role="button"], .nav-tab, .pad-key, .choice-btn, .band-btn, .term-judge
 .judge-jp {
   font-size: 18px;
   font-weight: 900;
-}
-
-.term-nav-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 18px;
-}
-
-.mini-nav-btn {
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 900;
-  padding: 8px 4px;
 }
 
 /* ================= VIEW 4: FAST INDEX ================= */
@@ -1642,6 +1726,36 @@ button, [role="button"], .nav-tab, .pad-key, .choice-btn, .band-btn, .term-judge
   font-weight: 900;
   color: var(--verm);
   flex-shrink: 0;
+}
+
+.index-entry-hook {
+  background: var(--pine-pale);
+  border-left: 6px solid var(--pine);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.index-entry-type {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 900;
+  background: var(--pine);
+  color: var(--ivory);
+  vertical-align: 1px;
+}
+
+.index-entry-type[data-type="名前詐欺"] {
+  background: var(--verm);
+}
+
+.index-entry-type[data-type="人名"] {
+  background: var(--ink);
 }
 
 .index-entry-desc {

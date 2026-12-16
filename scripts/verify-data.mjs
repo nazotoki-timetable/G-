@@ -61,11 +61,16 @@ for (const t of terms) {
     errors++;
   }
   tNames.add(normJp);
-  for (const field of ['typoA', 'typoB', 'en', 'jp', 'oneLine', 'vsTerm', 'vsDesc']) {
+  const validNameTypes = new Set(['人名', '英語そのまま', '合体略語', '名前詐欺', 'たとえ表現', '日本語そのまま']);
+  for (const field of ['typoA', 'typoB', 'en', 'jp', 'nameType', 'hook', 'oneLine', 'vsTerm', 'vsDesc']) {
     if (!String(t[field] || '').trim()) {
       console.error(`Missing ${field} in term ${t.id}`);
       errors++;
     }
+  }
+  if (t.nameType && !validNameTypes.has(t.nameType)) {
+    console.error(`Invalid nameType in term ${t.id}: ${t.nameType}`);
+    errors++;
   }
   if (!Array.isArray(t.aliases)) {
     console.error(`aliases must be array in term ${t.id}`);

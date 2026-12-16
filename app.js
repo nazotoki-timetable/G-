@@ -723,7 +723,11 @@
       document.getElementById('term-typo-a').textContent = '全';
       document.getElementById('term-typo-b').textContent = '制覇';
       document.getElementById('term-en').textContent = 'ALL MASTERED';
+      const typeEl = document.getElementById('term-name-type');
+      typeEl.textContent = '完了';
+      typeEl.dataset.type = '日本語そのまま';
       document.getElementById('term-jp').textContent = '該当する「あやしい」用語はありません';
+      document.getElementById('term-hook-band').classList.add('is-hidden');
       document.getElementById('term-oneline').textContent = 'フィルタを解除するか、別分野を選んでください。';
       document.getElementById('term-vs-name').textContent = '—';
       document.getElementById('term-vs-desc').textContent = 'すばらしい進捗です！';
@@ -745,7 +749,7 @@
     tb.textContent = t.typoB;
     // Adjust giant font size for longer strings
     const maxLen = Math.max(t.typoA.length, t.typoB.length);
-    const size = maxLen >= 7 ? '42px' : maxLen >= 5 ? '52px' : '64px';
+    const size = maxLen >= 7 ? '38px' : maxLen >= 5 ? '48px' : '56px';
     ta.style.fontSize = size;
     tb.style.fontSize = size;
     ta.style.animation = 'none';
@@ -755,7 +759,20 @@
     tb.style.animation = '';
 
     document.getElementById('term-en').textContent = t.en;
+    const typeEl = document.getElementById('term-name-type');
+    const nameType = t.nameType || '用語';
+    typeEl.textContent = nameType;
+    typeEl.dataset.type = nameType;
     document.getElementById('term-jp').textContent = t.jp;
+    const hookBand = document.getElementById('term-hook-band');
+    const hookEl = document.getElementById('term-hook');
+    if (t.hook) {
+      hookBand.classList.remove('is-hidden');
+      hookEl.textContent = t.hook;
+    } else {
+      hookBand.classList.add('is-hidden');
+      hookEl.textContent = '';
+    }
     document.getElementById('term-oneline').textContent = t.oneLine;
     document.getElementById('term-vs-name').textContent = t.vsTerm;
     document.getElementById('term-vs-desc').textContent = t.vsDesc;
@@ -886,7 +903,7 @@
     const hits = TERMS.filter((t) => {
       if (indexDomainFilter !== 'all' && t.domain !== indexDomainFilter) return false;
       if (!rawQ) return true;
-      const hay = [t.jp, t.en, t.typoA + t.typoB, ...(t.aliases || []), t.oneLine, t.vsTerm, t.vsDesc].join(' ').toLowerCase();
+      const hay = [t.jp, t.en, t.typoA + t.typoB, ...(t.aliases || []), t.nameType || '', t.hook || '', t.oneLine, t.vsTerm, t.vsDesc].join(' ').toLowerCase();
       return rawQ.split(/\s+/).every((part) => hay.includes(part));
     });
 
@@ -904,12 +921,16 @@
       const dom = DOMAINS.find((d) => d.id === t.domain);
       const art = document.createElement('article');
       art.className = 'index-entry';
+      const hookHtml = t.hook
+        ? `<div class="index-entry-hook"><span class="index-entry-type" data-type="${escapeHtml(t.nameType || '')}">${escapeHtml(t.nameType || 'カギ')}</span>${escapeHtml(t.hook)}</div>`
+        : '';
       art.innerHTML = `
         <div class="index-entry-en">${escapeHtml(t.en)}</div>
         <div class="index-entry-head">
           <div class="index-entry-jp">${escapeHtml(t.jp)}</div>
           <div class="index-entry-dom">${dom ? `${dom.no} ${escapeHtml(dom.short)}` : ''}</div>
         </div>
+        ${hookHtml}
         <p class="index-entry-desc">${escapeHtml(t.oneLine)}</p>
         <div class="index-entry-vs">VS ${escapeHtml(t.vsTerm)}：${escapeHtml(t.vsDesc)}</div>
       `;

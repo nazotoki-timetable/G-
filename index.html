@@ -230,9 +230,13 @@
           <button type="button" id="terms-weak-filter" class="filter-toggle" aria-pressed="false">あやしいのみ</button>
         </div>
 
-        <div class="term-counter-row">
-          <span id="term-domain-badge" class="tag-pine">分野01</span>
-          <span id="term-counter" class="tabular">TERM 01 / 25</span>
+        <div class="term-nav-row">
+          <button type="button" id="term-prev" class="mini-nav-btn">← 前の用語</button>
+          <div class="term-nav-center">
+            <span id="term-domain-badge" class="tag-pine">分野01</span>
+            <span id="term-counter" class="tabular">TERM 01 / 25</span>
+          </div>
+          <button type="button" id="term-next" class="mini-nav-btn">次の用語 →</button>
         </div>
 
         <div id="term-poster-card" class="term-poster-stage">
@@ -240,8 +244,17 @@
             <div id="term-typo-a" class="term-typo-a">記号</div>
             <div id="term-typo-b" class="term-typo-b">接地</div>
           </div>
-          <div id="term-en" class="term-en">SYMBOL GROUNDING</div>
+          <div class="term-meta-row">
+            <div id="term-en" class="term-en">SYMBOL GROUNDING</div>
+            <span id="term-name-type" class="term-name-type" data-type="英語そのまま">英語そのまま</span>
+          </div>
           <h2 id="term-jp" class="term-jp">シンボルグラウンディング問題</h2>
+
+          <div id="term-hook-band" class="term-hook-band">
+            <div class="term-hook-kicker">覚え方のカギ</div>
+            <p id="term-hook" class="term-hook-text"></p>
+          </div>
+
           <p id="term-oneline" class="term-oneline"></p>
 
           <div class="term-vs-band">
@@ -268,11 +281,6 @@
             <span class="judge-en">LOCKED IN</span>
             <span class="judge-jp">覚えた！</span>
           </button>
-        </div>
-
-        <div class="term-nav-row">
-          <button type="button" id="term-prev" class="mini-nav-btn">← 前の用語</button>
-          <button type="button" id="term-next" class="mini-nav-btn">次の用語 →</button>
         </div>
       </section>
 
